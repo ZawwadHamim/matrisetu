@@ -1,39 +1,38 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { HashRouter, Link, Route, Routes } from 'react-router'
 import { MotionConfig } from 'framer-motion'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState } from '@/components/common'
 import { DemoProvider, useDemo } from '@/hooks/useDemoStore'
 import AppLayout from '@/layouts/AppLayout'
+import Dashboard from '@/pages/Dashboard'
+import Mothers from '@/pages/Mothers'
+import MotherProfile from '@/pages/MotherProfile'
+import Appointments from '@/pages/Appointments'
+import RiskInsights from '@/pages/RiskInsights'
+import FollowUp from '@/pages/FollowUp'
+import Tasks from '@/pages/Tasks'
+import Outreach from '@/pages/Outreach'
+import Reminders from '@/pages/Reminders'
+import Analytics from '@/pages/Analytics'
+import Settings from '@/pages/Settings'
 import Welcome from '@/pages/Welcome'
 
+// Not lazy-loaded: one failed page download on a weak phone connection blanked the app until refresh.
 const PAGES: [string, ComponentType][] = [
-  ['/', lazy(() => import('@/pages/Dashboard'))],
-  ['/mothers', lazy(() => import('@/pages/Mothers'))],
-  ['/mothers/:id', lazy(() => import('@/pages/MotherProfile'))],
-  ['/appointments', lazy(() => import('@/pages/Appointments'))],
-  ['/risk', lazy(() => import('@/pages/RiskInsights'))],
-  ['/followup', lazy(() => import('@/pages/FollowUp'))],
-  ['/tasks', lazy(() => import('@/pages/Tasks'))],
-  ['/outreach', lazy(() => import('@/pages/Outreach'))],
-  ['/reminders', lazy(() => import('@/pages/Reminders'))],
-  ['/analytics', lazy(() => import('@/pages/Analytics'))],
-  ['/settings', lazy(() => import('@/pages/Settings'))],
+  ['/', Dashboard],
+  ['/mothers', Mothers],
+  ['/mothers/:id', MotherProfile],
+  ['/appointments', Appointments],
+  ['/risk', RiskInsights],
+  ['/followup', FollowUp],
+  ['/tasks', Tasks],
+  ['/outreach', Outreach],
+  ['/reminders', Reminders],
+  ['/analytics', Analytics],
+  ['/settings', Settings],
 ]
-
-function PageLoading() {
-  return (
-    <div className="space-y-4" aria-busy="true" aria-label="Loading">
-      <div className="h-8 w-64 animate-pulse rounded-md bg-slate-200" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24 rounded-xl bg-slate-200" />)}
-      </div>
-      <Skeleton className="h-72 rounded-xl bg-slate-200" />
-    </div>
-  )
-}
 
 function Motion({ children }: { children: ReactNode }) {
   const { reduceMotion } = useDemo()
@@ -51,7 +50,7 @@ export default function App() {
             <Route path="/welcome" element={<Welcome />} />
             <Route element={<AppLayout />}>
               {PAGES.map(([path, Page]) => (
-                <Route key={path} path={path} element={<Suspense fallback={<PageLoading />}><Page /></Suspense>} />
+                <Route key={path} path={path} element={<Page />} />
               ))}
               <Route path="*" element={<EmptyState title="Page not found" body="This demo page does not exist." action={<Link to="/" className="text-sm font-semibold text-teal-brand">Back to overview</Link>} />} />
             </Route>
