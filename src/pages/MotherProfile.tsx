@@ -54,13 +54,13 @@ export default function MotherProfile() {
 
       <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-teal-brand to-[#0B5E58] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex items-center gap-4">
-          <span className="grid size-14 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/20"><UserRound className="size-7" aria-hidden /></span>
+          <span className="grid size-14 place-items-center rounded-2xl bg-[#fff]/15 ring-1 ring-[#fff]/20"><UserRound className="size-7" aria-hidden /></span>
           <div>
             <h1 className="font-mono text-2xl font-bold">{m.id}</h1>
             <p className="text-sm text-teal-50/90">{m.ageGroup} · {trimester(m.gestationalWeeks)} ({m.gestationalWeeks} weeks) · {m.area}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <PriorityBadge priority={m.priority} className="bg-white" />
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-medium ring-1 ring-white/25">{followUpLabel(m.followUp)}</span>
+              <span className="rounded-full bg-[#fff]/15 px-2 py-0.5 text-xs font-medium ring-1 ring-[#fff]/25">{followUpLabel(m.followUp)}</span>
             </div>
           </div>
         </div>

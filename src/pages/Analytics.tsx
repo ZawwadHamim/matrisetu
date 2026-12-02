@@ -10,8 +10,8 @@ import { AREAS, WORKERS } from '@/mock-data/demo'
 import { MONTHLY } from '@/mock-data/analytics'
 
 const AREA_COLORS = ['#0F766E', '#14B8A6', '#2563EB', '#D97706', '#9333EA', '#64748B']
-const tip = { contentStyle: { borderRadius: 10, border: '1px solid #E2E8F0', fontSize: 12 } }
-const axis = { tickLine: false, axisLine: false, fontSize: 12, stroke: '#64748B' } as const
+const tip = { contentStyle: { borderRadius: 10, border: '1px solid var(--border)', background: 'var(--popover)', fontSize: 12 } }
+const axis = { tickLine: false, axisLine: false, fontSize: 12, stroke: 'var(--muted-foreground)' } as const
 
 function ChartPanel({ title, description, children, className }: { title: string; description?: string; children: ReactElement; className?: string }) {
   return (
@@ -70,7 +70,7 @@ export default function Analytics() {
       <div className="mt-5 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         <ChartPanel title="Monthly ANC appointment trends" className="xl:col-span-2">
           <LineChart data={data}>
-            <CartesianGrid vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="month" {...axis} /><YAxis {...axis} width={32} />
             <Tooltip {...tip} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
             <Line type="monotone" dataKey="scheduled" name="Scheduled" stroke="#2563EB" strokeWidth={2.5} dot={{ r: 3 }} />
@@ -89,9 +89,9 @@ export default function Analytics() {
 
         <ChartPanel title="Completed vs. missed appointments">
           <BarChart data={data}>
-            <CartesianGrid vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="month" {...axis} /><YAxis {...axis} width={32} />
-            <Tooltip {...tip} cursor={{ fill: '#F1F5F9' }} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+            <Tooltip {...tip} cursor={{ fill: 'var(--muted)' }} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
             <Bar dataKey="completed" name="Completed" stackId="a" fill="#0F766E" />
             <Bar dataKey="missed" name="Confirmed missed" stackId="a" fill="#DC2626" radius={[6, 6, 0, 0]} />
           </BarChart>
@@ -100,7 +100,7 @@ export default function Analytics() {
         <ChartPanel title="Follow-up completion rate" description="% of follow-ups completed within the month">
           <AreaChart data={data}>
             <defs><linearGradient id="fu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#14B8A6" stopOpacity={0.35} /><stop offset="1" stopColor="#14B8A6" stopOpacity={0} /></linearGradient></defs>
-            <CartesianGrid vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="month" {...axis} /><YAxis {...axis} width={36} domain={[0, 100]} unit="%" />
             <Tooltip {...tip} formatter={(v) => [`${v}%`, 'Completion rate']} />
             <Area type="monotone" dataKey="followupRate" stroke="#0F766E" strokeWidth={2.5} fill="url(#fu)" />
@@ -109,7 +109,7 @@ export default function Analytics() {
 
         <ChartPanel title="Average follow-up response time" description="Days from missed visit to first contact">
           <LineChart data={data}>
-            <CartesianGrid vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="month" {...axis} /><YAxis {...axis} width={32} unit="d" />
             <Tooltip {...tip} formatter={(v) => [`${v} days`, 'Avg. response']} />
             <Line type="monotone" dataKey="responseDays" stroke="#D97706" strokeWidth={2.5} dot={{ r: 3 }} />
@@ -118,9 +118,9 @@ export default function Analytics() {
 
         <ChartPanel title="Healthcare worker workload" description="Open vs. completed follow-up tasks">
           <BarChart data={workload} layout="vertical" margin={{ left: 8 }}>
-            <CartesianGrid horizontal={false} stroke="#E2E8F0" />
+            <CartesianGrid horizontal={false} stroke="var(--border)" />
             <XAxis type="number" {...axis} /><YAxis type="category" dataKey="name" {...axis} width={72} />
-            <Tooltip {...tip} cursor={{ fill: '#F1F5F9' }} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+            <Tooltip {...tip} cursor={{ fill: 'var(--muted)' }} /><Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
             <Bar dataKey="open" name="Open" stackId="w" fill="#D97706" />
             <Bar dataKey="done" name="Completed" stackId="w" fill="#16A34A" radius={[0, 6, 6, 0]} />
           </BarChart>
@@ -128,9 +128,9 @@ export default function Analytics() {
 
         <ChartPanel title="Rescheduled appointments">
           <BarChart data={data}>
-            <CartesianGrid vertical={false} stroke="#E2E8F0" />
+            <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="month" {...axis} /><YAxis {...axis} width={32} allowDecimals={false} />
-            <Tooltip {...tip} cursor={{ fill: '#F1F5F9' }} />
+            <Tooltip {...tip} cursor={{ fill: 'var(--muted)' }} />
             <Bar dataKey="rescheduled" name="Rescheduled" fill="#9333EA" radius={[6, 6, 0, 0]} maxBarSize={32} />
           </BarChart>
         </ChartPanel>
@@ -178,7 +178,7 @@ export default function Analytics() {
               <li key={x} className="flex items-center gap-2"><Globe2 className="size-4 text-teal-2" aria-hidden />{x}</li>
             ))}
           </ul>
-          <InfoNote className="mt-5 bg-white/10 text-slate-200 [&_svg]:text-teal-2">
+          <InfoNote className="mt-5 bg-[#fff]/10 text-slate-200 [&_svg]:text-teal-2">
             This prototype has not been deployed and has not reduced maternal mortality or changed real-world health outcomes. Impact would need to be measured in a future pilot.
           </InfoNote>
         </section>

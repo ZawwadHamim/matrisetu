@@ -35,8 +35,13 @@ const PAGES: [string, ComponentType][] = [
 ]
 
 function Motion({ children }: { children: ReactNode }) {
-  const { reduceMotion } = useDemo()
-  return <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>{children}</MotionConfig>
+  const { reduceMotion, dark } = useDemo()
+  return (
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+      {children}
+      <Toaster position="top-right" theme={dark ? 'dark' : 'light'} richColors closeButton />
+    </MotionConfig>
+  )
 }
 
 // HashRouter: works on any static host (Vercel, Netlify, GitHub Pages) without rewrite rules.
@@ -56,7 +61,6 @@ export default function App() {
             </Route>
           </Routes>
         </HashRouter>
-        <Toaster position="top-right" richColors closeButton />
       </TooltipProvider>
       </Motion>
     </DemoProvider>

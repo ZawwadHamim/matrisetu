@@ -26,6 +26,7 @@ const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 7).toUppe
 function useDemoState() {
   const [role, setRole] = useState<Role>('worker')
   const [lang, setLang] = useState<Lang>('en')
+  const [dark, setDark] = useState(false)
   const [largeText, setLargeText] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(false)
   const [mothers, setMothers] = useState<Mother[]>(initialMothers)
@@ -42,7 +43,8 @@ function useDemoState() {
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.classList.toggle('large-text', largeText)
-  }, [lang, largeText])
+    document.documentElement.classList.toggle('dark', dark)
+  }, [lang, largeText, dark])
 
   const t = useCallback((k: TKey) => dict[lang][k] ?? dict.en[k], [lang])
   const mark = useCallback((s: JourneyStep) => setJourney((j) => (j.includes(s) ? j : [...j, s])), [])
@@ -145,7 +147,7 @@ function useDemoState() {
   const markRead = (id?: string) => setNotifications((n) => n.map((x) => (!id || x.id === id ? { ...x, read: true } : x)))
 
   return {
-    role, setRole, lang, setLang, largeText, setLargeText, reduceMotion, setReduceMotion, t,
+    role, setRole, lang, setLang, dark, setDark, largeText, setLargeText, reduceMotion, setReduceMotion, t,
     mothers, appointments, tasks, queue, notifications, activities, riskOverride, reminders, outreach, journey,
     setRiskOverride, setOutreach, mark,
     registerMother, scheduleAppointment, markAttended, markMissed, reschedule,

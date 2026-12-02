@@ -66,7 +66,7 @@ export default function Appointments() {
             >
               {t !== 'all' && <span className={cn('size-2 rounded-full', STATUS_STYLE[t].dot)} aria-hidden />}
               {t === 'all' ? 'All' : s.t(`status.${t}`)}
-              <span className={cn('rounded px-1 tabular-nums', tab === t ? 'bg-white/20' : 'bg-slate-100')}>{counts[t]}</span>
+              <span className={cn('rounded px-1 tabular-nums', tab === t ? 'bg-[#fff]/20' : 'bg-slate-100')}>{counts[t]}</span>
             </button>
           ))}
         </div>

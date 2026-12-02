@@ -122,10 +122,10 @@ export default function Dashboard() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={WEEKLY_ATTENDANCE} barGap={4}>
-                <CartesianGrid vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="week" tickLine={false} axisLine={false} fontSize={12} stroke="#64748B" />
-                <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#64748B" width={28} />
-                <Tooltip cursor={{ fill: '#F1F5F9' }} contentStyle={{ borderRadius: 10, border: '1px solid #E2E8F0', fontSize: 12 }} />
+                <CartesianGrid vertical={false} stroke="var(--border)" />
+                <XAxis dataKey="week" tickLine={false} axisLine={false} fontSize={12} stroke="var(--muted-foreground)" />
+                <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="var(--muted-foreground)" width={28} />
+                <Tooltip cursor={{ fill: 'var(--muted)' }} contentStyle={{ borderRadius: 10, border: '1px solid var(--border)', background: 'var(--popover)', fontSize: 12 }} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="completed" name="Completed" fill="#0F766E" radius={[6, 6, 0, 0]} maxBarSize={28} />
                 <Bar dataKey="missed" name="Confirmed missed" fill="#DC2626" radius={[6, 6, 0, 0]} maxBarSize={28} />
