@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Logo } from '@/components/common'
 import { HeroIllustration } from '@/components/visuals'
-import { LangSwitch, PrototypeBadge } from '@/layouts/AppLayout'
+import { LangSwitch, PrototypeBadge, ThemeToggle } from '@/layouts/AppLayout'
 import { useDemo } from '@/hooks/useDemoStore'
 import { cn } from '@/lib/utils'
 import type { Role } from '@/types'
@@ -30,7 +30,7 @@ export default function Welcome() {
         <section className="relative flex flex-col justify-between gap-8 overflow-hidden px-6 py-8 sm:px-10 lg:py-12">
           <div className="flex items-center justify-between gap-4">
             <Logo />
-            <div className="flex items-center gap-2 lg:hidden"><LangSwitch /></div>
+            <div className="flex items-center gap-2 lg:hidden"><LangSwitch /><ThemeToggle /></div>
           </div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-xl">
             <PrototypeBadge className="mb-5" />
@@ -55,7 +55,7 @@ export default function Welcome() {
 
         <section className="flex items-center justify-center bg-navy px-6 py-10 sm:px-10">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="w-full max-w-md">
-            <div className="mb-6 hidden justify-end lg:flex"><LangSwitch /></div>
+            <div className="mb-6 hidden items-center justify-end gap-2 text-white lg:flex"><LangSwitch /><ThemeToggle /></div>
             <form onSubmit={(e) => { e.preventDefault(); nav('/') }} className="rounded-2xl bg-white p-6 shadow-2xl sm:p-8" aria-describedby="demo-note">
               <div className="mb-6 flex items-center gap-3">
                 <span className="grid size-11 place-items-center rounded-xl bg-mint text-teal-brand"><HeartHandshake className="size-6" aria-hidden /></span>

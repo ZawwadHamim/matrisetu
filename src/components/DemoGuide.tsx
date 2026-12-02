@@ -74,7 +74,7 @@ export function DemoGuide() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="ml-auto flex items-center gap-2 rounded-full bg-navy py-2 pr-3 pl-2 text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 transition hover:bg-slate-800"
+        className="ml-auto flex items-center gap-2 rounded-full bg-navy py-2 pr-3 pl-2 text-sm font-semibold text-white shadow-lg ring-1 ring-[#fff]/10 transition hover:bg-slate-800"
       >
         <span className="grid size-7 place-items-center rounded-full bg-teal-2 text-navy"><Route className="size-4" aria-hidden /></span>
         <span className="hidden sm:inline">Demo journey ·</span><span className="sm:hidden">Journey</span> {done}/12

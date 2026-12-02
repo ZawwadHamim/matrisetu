@@ -56,6 +56,56 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Dark mode: each utility uses its --dark-* value (set in .dark) or falls back to the normal colour. */
+    --background-color-white: var(--dark-bg-white, var(--color-white));
+    --background-color-slate-50: var(--dark-bg-slate-50, var(--color-slate-50));
+    --background-color-slate-100: var(--dark-bg-slate-100, var(--color-slate-100));
+    --background-color-slate-200: var(--dark-bg-slate-200, var(--color-slate-200));
+    --background-color-mint: var(--dark-bg-mint, #CCFBF1);
+    --background-color-amber-50: var(--dark-bg-amber-50, var(--color-amber-50));
+    --background-color-red-50: var(--dark-bg-red-50, var(--color-red-50));
+    --background-color-green-50: var(--dark-bg-green-50, var(--color-green-50));
+    --background-color-blue-50: var(--dark-bg-blue-50, var(--color-blue-50));
+    --background-color-violet-50: var(--dark-bg-violet-50, var(--color-violet-50));
+    --background-color-violet-100: var(--dark-bg-violet-100, var(--color-violet-100));
+    --background-color-purple-50: var(--dark-bg-purple-50, var(--color-purple-50));
+    --text-color-navy: var(--dark-text-navy, #0F172A);
+    --text-color-teal-brand: var(--dark-text-teal-brand, #0F766E);
+    --text-color-slate-500: var(--dark-text-slate-500, var(--color-slate-500));
+    --text-color-slate-600: var(--dark-text-slate-600, var(--color-slate-600));
+    --text-color-slate-700: var(--dark-text-slate-700, var(--color-slate-700));
+    --text-color-slate-800: var(--dark-text-slate-800, var(--color-slate-800));
+    --text-color-red-600: var(--dark-text-red-600, var(--color-red-600));
+    --text-color-red-700: var(--dark-text-red-700, var(--color-red-700));
+    --text-color-amber-600: var(--dark-text-amber-600, var(--color-amber-600));
+    --text-color-amber-800: var(--dark-text-amber-800, var(--color-amber-800));
+    --text-color-amber-900: var(--dark-text-amber-900, var(--color-amber-900));
+    --text-color-green-600: var(--dark-text-green-600, var(--color-green-600));
+    --text-color-green-700: var(--dark-text-green-700, var(--color-green-700));
+    --text-color-blue-600: var(--dark-text-blue-600, var(--color-blue-600));
+    --text-color-blue-700: var(--dark-text-blue-700, var(--color-blue-700));
+    --text-color-blue-900: var(--dark-text-blue-900, var(--color-blue-900));
+    --text-color-violet-600: var(--dark-text-violet-600, var(--color-violet-600));
+    --text-color-violet-700: var(--dark-text-violet-700, var(--color-violet-700));
+    --text-color-violet-900: var(--dark-text-violet-900, var(--color-violet-900));
+    --text-color-purple-600: var(--dark-text-purple-600, var(--color-purple-600));
+    --text-color-purple-700: var(--dark-text-purple-700, var(--color-purple-700));
+    --text-color-info: var(--dark-text-info, #2563EB);
+    --border-color-slate-100: var(--dark-line-slate-100, var(--color-slate-100));
+    --border-color-slate-200: var(--dark-line-slate-200, var(--color-slate-200));
+    --border-color-slate-300: var(--dark-line-slate-300, var(--color-slate-300));
+    --border-color-violet-200: var(--dark-line-violet-200, var(--color-violet-200));
+    --ring-color-white: var(--dark-ring-white, var(--color-white));
+    --ring-color-slate-100: var(--dark-ring-slate-100, var(--color-slate-100));
+    --ring-color-slate-200: var(--dark-ring-slate-200, var(--color-slate-200));
+    --ring-color-mint: var(--dark-ring-mint, #CCFBF1);
+    --ring-color-amber-200: var(--dark-ring-amber-200, var(--color-amber-200));
+    --ring-color-red-200: var(--dark-ring-red-200, var(--color-red-200));
+    --ring-color-green-200: var(--dark-ring-green-200, var(--color-green-200));
+    --ring-color-blue-200: var(--dark-ring-blue-200, var(--color-blue-200));
+    --ring-color-violet-200: var(--dark-ring-violet-200, var(--color-violet-200));
+    --ring-color-purple-200: var(--dark-ring-purple-200, var(--color-purple-200));
 }
 
 :root {
@@ -92,6 +142,76 @@
     --sidebar-border: #1E293B;
     --sidebar-ring: #14B8A6;
 }
+
+.dark {
+    color-scheme: dark;
+    --background: #0B1220;
+    --foreground: #E2E8F0;
+    --card: #131E31;
+    --card-foreground: #E2E8F0;
+    --popover: #18253A;
+    --popover-foreground: #E2E8F0;
+    --secondary: #123F41;
+    --secondary-foreground: #5EEAD4;
+    --muted: #1E2C43;
+    --muted-foreground: #94A3B8;
+    --accent: #123F41;
+    --accent-foreground: #F1F5F9;
+    --destructive: #F87171;
+    --border: #2B3B55;
+    --input: #334155;
+    --dark-bg-white: #131E31;
+    --dark-bg-slate-50: #18253A;
+    --dark-bg-slate-100: #1E2C43;
+    --dark-bg-slate-200: #334155;
+    --dark-bg-mint: #123F41;
+    --dark-bg-amber-50: #35270F;
+    --dark-bg-red-50: #3A1A20;
+    --dark-bg-green-50: #12301F;
+    --dark-bg-blue-50: #152A4A;
+    --dark-bg-violet-50: #28204A;
+    --dark-bg-violet-100: #332A5E;
+    --dark-bg-purple-50: #2F1D49;
+    --dark-text-navy: #F1F5F9;
+    --dark-text-teal-brand: #2DD4BF;
+    --dark-text-slate-500: #94A3B8;
+    --dark-text-slate-600: #CBD5E1;
+    --dark-text-slate-700: #E2E8F0;
+    --dark-text-slate-800: #F1F5F9;
+    --dark-text-red-600: #FCA5A5;
+    --dark-text-red-700: #FCA5A5;
+    --dark-text-amber-600: #FBBF24;
+    --dark-text-amber-800: #FCD34D;
+    --dark-text-amber-900: #FCD34D;
+    --dark-text-green-600: #86EFAC;
+    --dark-text-green-700: #86EFAC;
+    --dark-text-blue-600: #93C5FD;
+    --dark-text-blue-700: #93C5FD;
+    --dark-text-blue-900: #BFDBFE;
+    --dark-text-violet-600: #C4B5FD;
+    --dark-text-violet-700: #C4B5FD;
+    --dark-text-violet-900: #DDD6FE;
+    --dark-text-purple-600: #D8B4FE;
+    --dark-text-purple-700: #D8B4FE;
+    --dark-text-info: #93C5FD;
+    --dark-line-slate-100: #1E2C43;
+    --dark-line-slate-200: #2B3B55;
+    --dark-line-slate-300: #475569;
+    --dark-line-violet-200: #4C3F8A;
+    --dark-ring-white: #131E31;
+    --dark-ring-slate-100: #1E2C43;
+    --dark-ring-slate-200: #2B3B55;
+    --dark-ring-mint: #123F41;
+    --dark-ring-amber-200: #6B4E16;
+    --dark-ring-red-200: #7F2D35;
+    --dark-ring-green-200: #1F5A36;
+    --dark-ring-blue-200: #28497F;
+    --dark-ring-violet-200: #4C3F8A;
+    --dark-ring-purple-200: #5B3A86;
+}
+
+/* Recharts sets legend colour inline, too dim on dark; the coloured dot still identifies the series. */
+.dark .recharts-legend-item-text { color: var(--foreground) !important; }
 
 /* Accessibility setting: larger text (toggled in Settings, in-memory only) */
 html.large-text { font-size: 112.5%; }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import {
   BarChart3, Bell, BellRing, BrainCircuit, CalendarDays, ChevronsLeft, ClipboardList, FlaskConical, HelpCircle, LayoutDashboard,
-  ListOrdered, LogOut, MapPin, Menu, Route, Search, Settings, Users,
+  ListOrdered, LogOut, MapPin, Menu, Moon, Route, Search, Settings, Sun, Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -166,6 +166,16 @@ export function LangSwitch() {
   )
 }
 
+export function ThemeToggle() {
+  const { dark, setDark, t } = useDemo()
+  const label = t(dark ? 'action.lightMode' : 'action.darkMode')
+  return (
+    <Button variant="ghost" size="icon-lg" onClick={() => setDark(!dark)} aria-label={label} title={label}>
+      {dark ? <Sun /> : <Moon />}
+    </Button>
+  )
+}
+
 export default function AppLayout() {
   const s = useDemo()
   const loc = useLocation()
@@ -214,6 +224,7 @@ export default function AppLayout() {
             <div className="hidden flex-1 justify-center px-4 md:flex"><GlobalSearch /></div>
             <PrototypeBadge className="hidden xl:inline-flex" />
             <LangSwitch />
+            <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon-lg" className="relative" aria-label={`${s.t('nav.notifications')} (${unread} unread)`}>
